@@ -1,23 +1,23 @@
 Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EAC606A31D
-	for <cocci@archiver.kernel.org>; Sat, 12 Dec 2026 10:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A5B606A32E
+	for <cocci@archiver.kernel.org>; Tue, 15 Dec 2026 07:12:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=AMkANREC
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QqwitnPB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
-  h=from:to:cc:date:message-id:in-reply-to:references:
-   mime-version:content-transfer-encoding:subject:reply-to:
-   sender:list-id:list-help:list-subscribe:list-unsubscribe:
-   list-post:list-owner:list-archive;
-  bh=QUSw0qNKKUOWu29d4h7x4d/mSlD7Gwzbgy18J6zhn40=;
-  b=AMkANRECoqFGFGwe/tp3If6/s4pPc5fF8XoTcOWXDcVBn2m5wTc9Jm7G
-   zilWy3wS/1UbbU0wvoqt4yoNlQxND4KHlZKR6FaYliH1+8EzZDbYI05Ch
-   rozSHAOI9WrmUHBv4PGCdt9o/nYZqG8Hn9gWUz/5lddPtgtkO33JBiGTw
-   I=;
-X-CSE-ConnectionGUID: NxOoQctdTnu1q/YoU7Kpvg==
-X-CSE-MsgGUID: ZvUnHQDTREixtHF+SCWyTg==
+  h=date:from:to:cc:message-id:references:mime-version:
+   in-reply-to:subject:reply-to:sender:list-id:list-help:
+   list-subscribe:list-unsubscribe:list-post:list-owner:
+   list-archive;
+  bh=K2MnCXV9+STovmINNFJjdax9prbQA6hs1/Roft5AMIs=;
+  b=QqwitnPBtHE06hp8TF4cgzrXk4GAQaw6HyTZlcxneuBa3nltbk8i2F1Z
+   pgRv2uPucBfGvMzqFCHxV06xBRswnemIpQvSMlHGWIKUox7DxwSp9lU90
+   bElPhaU5vyyDjkAXOWMGIy96i+p2oUztvw00jcFfsOptdZGVb6CbVzKOz
+   8=;
+X-CSE-ConnectionGUID: T1+aEHA9QTm5a1ia7C0qPg==
+X-CSE-MsgGUID: aO7WNzY3StupNUdu73ygIg==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=Pass smtp.mailfrom=cocci-owner@inria.fr; spf=None smtp.helo=postmaster@prod-sympa-app.inria.fr
 Received-SPF: Pass (mail2-relais-roc.national.inria.fr: domain of
   cocci-owner@inria.fr designates 128.93.162.27 as permitted
@@ -36,280 +36,162 @@ Received-SPF: None (mail2-relais-roc.national.inria.fr: no sender
   envelope-from="cocci-owner@inria.fr";
   x-sender="postmaster@prod-sympa-app.inria.fr";
   x-conformance=spf_only
-X-IronPort-AV: E=Sophos;i="6.29,96,1794870000"; 
-   d="scan'208";a="310175951"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794870000"; 
+   d="scan'208";a="310516339"
 Received: from prod-sympa-app.inria.fr ([128.93.162.27])
-  by mail2-relais-roc.national.inria.fr with ESMTP; 12 Dec 2026 11:09:29 +0100
+  by mail2-relais-roc.national.inria.fr with ESMTP; 15 Dec 2026 08:12:49 +0100
 Received: by prod-sympa-app.inria.fr (Postfix, from userid 990)
-	id D412B8127C; Sat, 12 Dec 2026 11:09:28 +0100 (CET)
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	by prod-sympa-app.inria.fr (Postfix) with ESMTP id 0B7F7804A8
-	for <cocci@sympa.inria.fr>; Sat, 12 Dec 2026 11:07:55 +0100 (CET)
-X-CSE-ConnectionGUID: O3Pm5RYETKeAZ7HLHfyYlg==
-X-CSE-MsgGUID: GhPoHxSzQsKnBfPdhAGEpg==
-IronPort-SDR: 6b1d1cf9_ItOK7EJQV7mF3djvvSktcNcJxwT5mrCHJsA7rKAyAEzhy2h
- hQ3DbML+sp0cj6Z7aNEXlhtMZ9AdEK4xswvJvxg==
+	id F0B688165F; Tue, 15 Dec 2026 08:12:48 +0100 (CET)
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	by prod-sympa-app.inria.fr (Postfix) with ESMTP id 88988813AF
+	for <cocci@sympa.inria.fr>; Tue, 15 Dec 2026 07:47:56 +0100 (CET)
+X-CSE-ConnectionGUID: ikIGze5BQqGOvGou85TzbQ==
+X-CSE-MsgGUID: OdLfsIVvS7uIS/LHIHbCAQ==
+IronPort-SDR: 6b20e29c_TTBLWVdidn7MKIFa1N3ZgGS5NqOrLa3iBQ1dWS02/hJfkb0
+ LW/vgdo6MAPxN588pLQGzyDanfnsx0sdM/3Z3ug==
 X-ThreatScanner-Verdict: Negative
-X-IPAS-Result: =?us-ascii?q?A0GeAQCxGx1rZYflfUpaDoJLghgpBw91YTMEVIgphSuGF?=
- =?us-ascii?q?QFDgiGBB5IgiwUUgSs9Ag8BAwELAQExHgIEAQEBAgEDOAaEQAKOJQIeBwEEM?=
- =?us-ascii?q?AkOAQIEAwIDAQEBAQEBAQEBAQELAQEBBAEBAQIBAQIEAwEBAQECECQZBRASK?=
- =?us-ascii?q?YYVAQU0DYwaAYEkYQIFAzoBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBA?=
- =?us-ascii?q?QEBAQEBAQEBBQIsPwEfAgEDGgEMCwENARsdAQMMBhADOCACEQEFARwGARKCK?=
- =?us-ascii?q?lgBgiIBBhABAzcDrUmMcRYFAhaBAYINBoEK2WIKGSgNdYFlAQICBwkBCgEBg?=
- =?us-ascii?q?TeEeypdAYI/hSd2hAV6JxuCDYEVgiqBQIIfgWcjAS6GMQSCInoSgXJkCYUri?=
- =?us-ascii?q?CKDK4ZxCAcfEggBHAYKAkgVEgMEAwQEAQILEwkDAwIOAggDAggGGQE/EgQTC?=
- =?us-ascii?q?gMKCwcFHwoCDBYKKCISAikKAyAKCxIPAxgVAQEHBgICAwEEAgQMAgQFAgIFB?=
- =?us-ascii?q?AMCCgQDAwQBAQgCAi0DAQMZCAkIAgsFERgMCwUCCicDDwEJHxcWCEUIBhYBG?=
- =?us-ascii?q?gYFBgs3FQUMEAECGwIfBCwIAwEGDgICAgEJAwQWBAIUCiEFAhQBDwMDBgMHA?=
- =?us-ascii?q?wcCBAMIAggDAwgIAxQDAwUBAgICAwMICAQDAwQCAgMJAgUDAgMDBQMDBwIEA?=
- =?us-ascii?q?gQDAwEFAQIHAwcCARgDAgQIBwcFAgsEAggEDQkEAgQCAg8EBgMDBwEBAgEHC?=
- =?us-ascii?q?QMCAg8BCAcFBgICAhwDHQEDDQEJBQIBBQ4KAgIYAwYCAwYFAQMBCQsBAQIDC?=
- =?us-ascii?q?gECBAIFAwMBAwIDAgYDAwIFBQUDCQcFAwEDAgwBAwMGBQICAwIDAQIIBAYFA?=
- =?us-ascii?q?wIDBQEDBAMHAwIIAwgDDAIWAgUBAgMDBgkDBwcCAwcDAgUCBwUDAwUDBgEDA?=
- =?us-ascii?q?gEDAwgLEiIDBQMDAgEDAgUDAxgCAgQFAwMDAwMIBAICAQcGBAICAgEFBQUEB?=
- =?us-ascii?q?QYCBAMIAQEFAwMKDQECBwwDDAYDBwMDBAQDAgUKAgQBBw0HCQcDAgMHAQELB?=
- =?us-ascii?q?AEDAwoDAwUCAQEHBQMGAwcCAwMDBQQFAgsDBwICAwMDAicBAQEDAwMDAwQDA?=
- =?us-ascii?q?QMBAwMHAwUDAhAIAQoDAgYDBwYDBQMDAgECAwMFEQMGBAUGFwIGETIBCAIDA?=
- =?us-ascii?q?wEUBAQFAgUVAggBAwUDAwMDAgUBAQUBAQMDBQMDAwMDAwQBAwQCAwcGCAEBA?=
- =?us-ascii?q?QIIAwMCBQMDAwQDAwIBCQQCBQMGAgIEAgQBBwIBAgIDAwMDAQIEBAIHBAUCC?=
- =?us-ascii?q?wMEAgMDBQIDAgMLBgILBAIDAwMDAw0BAgsGFAUJBAgFAw8FAQUHBwkBAwgFA?=
- =?us-ascii?q?wYDCQMUAwMEAwMDCgQCBQEGDgwNBAEIAwIEAg4VBAQDBwMKCgEBBA4DBAEEA?=
- =?us-ascii?q?QICBhQCCAwHAQgCBAICAgMDAwIFCAIFAgYDAgcCBAkDAgMCAgIGAQMCBAEHA?=
- =?us-ascii?q?gIDAhUEBgMGAwMGBg4CBwMDAgQKBhABBQMCAwMQAwwJAwMDAgUDAgEDAwMFA?=
- =?us-ascii?q?gIDBwMCBQcFBgIDBAYDAgQFCg0BBQcSAgEEBQMCAwIMBwUCAwMCBAMDAQgEC?=
- =?us-ascii?q?AMEAQYBAgMTAwYiBRIDAwgCEwcDBAUCAwMFAwMDAwkBDgQEBhUGCA8JBQEBA?=
- =?us-ascii?q?QMNDQMHAQUVEAMFAwQCAQoBCgMDAw8DAwM2AwIkEwcFAQYBAgMHYAcJCgQiB?=
- =?us-ascii?q?QIJCAcMATwMBwooBDYBBg8UBQQlGWcHB5VIghgWLTMCAgEGBxY6CQQeEwETA?=
- =?us-ascii?q?Rsebwg0BAkjBgE5EScCghWQMR0HAgiDJAGMcIIhgTWJepRxcWmDRIwmjz+Ff?=
- =?us-ascii?q?BozhASBV4s9hjxKg1OHO4dHmQgjkXORLkyFDwIKBwgRJBKBMjqBXDMaI1Axg?=
- =?us-ascii?q?jYJRwMZD4hLgyqCORaDYIJkjFAJAbchJDU/BwIHDwKFaYwKBCgIbmABAQ?=
-IronPort-PHdr: A9a23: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
-IronPort-Data: A9a23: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
-IronPort-HdrOrdr: A9a23:V0Plp6ncEfbA6o3V/9eRdfj85L3pDfLj3DAbv31ZSRFFG/FwWf
- re+MjzsiWE9Ar5PUtLpTnuAtjnfZqxz+8W3WBVB8bYYOCEghrUEGgB1/qa/9SIIUSXnZ8/6U
- 4jSdkFNDSZNzhHZK3BkW6F+rgbsby62ZHtquHE0X93QA1mL41m5RxoExuWHyRNKDVuNN4WEN
- 6z6KN8yQZIuk55Ui14PBQ4tpD41qX2fVvdACI7Ow==
-X-Talos-CUID: 9a23:vpGu82xUkvbQrcM32qx7BgUzQfggL0fs4UvzLmaKVkZNaLOEeFufrfY=
-X-Talos-MUID: 9a23:0LU1gQtD0lNKqMW3iM2nqzFaM+d42LaXE2MLu5s+t8mtGgFoNGLI
+X-IPAS-Result: =?us-ascii?q?A0HBAgBV4SBrhU4CHoBahHEpgWwzBAtJlC2CBB0DoCUCB?=
+ =?us-ascii?q?gkBAwENTwIEAQEBAgSEfgKOJQIeBwEENBMBAgQDAgMBAQEBAQEBAQEBAQsBA?=
+ =?us-ascii?q?QEEAQEBAgEBAgQDAQEBAQIQAQEBAUBJhk8NjBOBLIEmAQEBAQEBAQEBAQEBA?=
+ =?us-ascii?q?QEBAQEBFwIUdgEBAQECAToGAQE3AQQLCxgcEhBGBguCMliCIwEGJCcDu2N4g?=
+ =?us-ascii?q?TSBAYIMAQEG3B8JgXgJFAGBOIhiAYVihRknFQaCDYEVNYJ3PoQfhmqCJnoSg?=
+ =?us-ascii?q?XJjhTKIIoohUngcA1ksAVUTFwsHBYElQwOBBiNLBS0deik7DwgRHlgbBgUSI?=
+ =?us-ascii?q?CpAQ1uBEoEDW4ErDBpdAQIfRC0VgXUCglCBI10CAUZBDgdFUwklQxJHJCIIE?=
+ =?us-ascii?q?gkBExosCoEaNTwJJj8VDFsMCxoFGkcIAgsCDHIoERATHRwkLwUXJjwbB4EMJ?=
+ =?us-ascii?q?xwbFw4CKAYVIQuBCRoFB20HFycHbTwBNxUZgQKVfYMgVzYGgScPEIESCyEZk?=
+ =?us-ascii?q?myQHYIei3uVGQcDhCOhezOEBI0UhlKTCZkIglmhUIUigX8jgVxyEzuCZ1ADG?=
+ =?us-ascii?q?Q+OO4RTzRg9NQI7AgcCBw4DC4VGgQOLMCOBTgEB?=
+IronPort-PHdr: A9a23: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
+ 5utszRN1x8xNLYI
+IronPort-Data: A9a23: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
+IronPort-HdrOrdr: A9a23:UcZCGaym2FlHuBkPu67/KrPwIb1zdoMgy1knxilNoNJuHPBws/
+ re+MjztCWE7Qr5PUtKpTnuAsS9qB/nmaKdpLNhWotKPzOW2ldATrsD0WKK+VSJcREWtNQttp
+ uIGJIeNDSfNzdHsfo=
+X-Talos-CUID: 9a23:8TPmMm5Tw5nBVFqfb9ss9U01NdIoL1fk1Vj3PWC/FDY0dK+fcArF
+X-Talos-MUID: =?us-ascii?q?9a23=3AOSw0uAwaldoJnt4kaIZmpNw16mGaqIOiLE4WsKs?=
+ =?us-ascii?q?YgJaZFBc3Hxe8rD6ca7Zyfw=3D=3D?=
 X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.29,96,1794870000"; 
-   d="scan'208";a="165485873"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794870000"; 
+   d="scan'208";a="310513252"
 X-IronPort-Outbreak-Status: No, level 0, Unknown - Unknown
-X-MGA-submission: =?us-ascii?q?MDF+qxTleqrYz3xhomjA7Q9I4/OamCtLnbdfYU?=
- =?us-ascii?q?TUb3DzWAGlOsMkKfW2/B5pCrUiJtjszyZmHNJ71ZJJxMdVNKheceJJvE?=
- =?us-ascii?q?CL0/6zqyV1LZnJ6mdVLwTAKjY1HMpKMTRZ+yU9H0WeKsezePp7Ayiknz?=
- =?us-ascii?q?gEU+5akKRGkjp6QnEHcwqLPw=3D=3D?=
-Received: from mail-dl2-f7.google.com ([74.125.229.135])
-  by mail3-smtp-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:07:53 +0100
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso1610255c88.1
-        for <cocci@inria.fr>; Sat, 12 Dec 2026 02:07:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070071; x=1797674871;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QUSw0qNKKUOWu29d4h7x4d/mSlD7Gwzbgy18J6zhn40=;
-        b=JcZlmC94lMgUBOlq/4a59ELvVBaPHfCVHytgKwfEluCM34rOJyqvxXL/7gNtIDJbFz
-         qS16Xhlj6Jqc92Sn0Cnl7QWJZ/eCwjvl0cVyAo1FYb/l0CskoM7dqDMcMNhrbmKS5aQf
-         h+Lh71Xtt+FL1Ocpomqf23VCdwcDBhS87aiHcyhEhuRyMr32z+FToGQ1I9ciMvx2RQRQ
-         5B02K96i42W3B/oYFzcSHN7MATbUqVBmHIE39E0Rm9jDn0kCSyzwVyY+AsaGuhikfy2U
-         eB1KmGs39QNeGxmVgnWLGC7jLHWMAQfw/pHVRnnsksYvcdw3Q2hjTAYDaiJaJbCJobDl
-         F80g==
-X-Forwarded-Encrypted: i=1; AL+hErH3DqSvZapwMTiYtHNX0hF31cph6YJhqKCrqwV2m3qmS2G2ApMFAfeC6YfbwJ6wFJ1Cqh6zPg==@inria.fr
-X-Gm-Message-State: APuU4Z+jUXG0jAWH7tg9TUh2kM6nraSpugXrXTw01KsJKKGim1IPULEI
-	AcrOq/Fe/IITrV754HnZ9RA9la8IO90TebGaicN3aPvpx9MpPVHLfNM6
-X-Gm-Gg: AZFdTZeuUFQFz6nhl4oLcr9DdZPihYh/3iGEpjIrwRiQ+RnRrrRrKEQFvxpfkLHB6Vo
-	spx9J2RqKZCTKu1ANhrPaAMa/EBYCZewm0lo8GLbumioKUH7i7LbzpG5kEkUvCnjJr61Nh0EaHH
-	x+3UW7q6wdtcdFnyB48X6cYmC3cs6gOuIfHVPlFPcdn1FRR8ERG81l21qWOe9X4nNoDyr+occky
-	m/AmzyqupCczynfR/ycI+uvyZy9ihPb3ljCBXeS3FM4NdStSx/PskE/UlnBqd94oN4uDf3vXyEI
-	t/1+L3Mnzggm2ewui+eUbBIllFac51Q12rqtw2WCHS6s5Fe9KdU/yzDOtTJNCUXt3WW0eG0Ocg3
-	WExVgbUBM35M6UY1bsglHNg9C7SvAsz0xu3hjvauyvm//8FyrcvOb/p4AZdlI0MXFRtMOiXyQuH
-	X1GdtaNREGfsgEOqPM8x0qZYhzRNEsx3H3U6zcsnRvQ1+b4rJu7347rmJiWnTb1B3r4ribcCn1P
-	XA0Vf18drXRuCrMwRU+7NjOW93bME5M5r+/8U8f5Wo324+fd4z6Op5SzqL2JRlUWQLJ3u3NgYHV
-	a23MerN1sxXWIxAW6JKuTxoxOCJjf4cO4YRAytukdgsOlfkgzgWAPqP6S5R6qkM7hpdxWwEG840
-	q1vLvVcCB+a/XoRv9cRJ+QeHwZLG2B/zP2Ruj7Rr8Fr3VRqgW8/i4wrShDmsK1yTyTHPwKe0c72
-	Wc49ZG54BxtzMx4icEmtbUo5dwSW7wilTd5vGDrdVX
-X-Received: by 2002:a05:7023:ccf:20b0:1b4:fa58:9d8 with SMTP id a92af1059eb24-1b621bb05d1mr899595c88.20.1797070071050;
-        Sat, 12 Dec 2026 02:07:51 -0800 (PST)
-Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.07.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:07:50 -0800 (PST)
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Takashi Iwai <tiwai@suse.de>,
-	Len Bao <len.bao@gmx.us>,
-	Ruoyu Wang <ruoyuw560@gmail.com>,
-	=?UTF-8?q?C=C3=A1ssio=20Gabriel?= <cassiogabrielcontato@gmail.com>,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Zhao Dongdong <zhaodongdong@kylinos.cn>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	cocci@inria.fr,
-	linux-parisc@vger.kernel.org
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Date: Sat, 12 Dec 2026 02:02:35 -0800
-Message-ID: <20261212100235.42454-31-enelsonmoore@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+X-MGA-submission: =?us-ascii?q?MDEBNCj9mIpoFNPGCPc/88uoFxpFkU55k2v5mw?=
+ =?us-ascii?q?TyGnuiSxd4jKi8hgtwR9PqnfPCdEER6zsv4Zo+iR3jxk9nPOOz79s/UX?=
+ =?us-ascii?q?73WdwK1iXWhGr87i4wQVhgPr/durqoQBjo+ekV7KvmYgGeuoEuxgxgaR?=
+ =?us-ascii?q?RO8J4vsl2kqHz4AHU+xyOAfg=3D=3D?=
+Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+  by mail2-smtp-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:47:55 +0100
+Received: from [167.220.238.95] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xdMKE-008QKR-AA;
+	Tue, 15 Dec 2026 01:47:50 -0500
+Date: Tue, 15 Dec 2026 12:17:44 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Cc: linux-kernel@vger.kernel.org, cocci@inria.fr, nicolas.palix@imag.fr,
+	Julia.Lawall@inria.fr, tglx@kernel.org, peterz@infradead.org
+Message-ID: <ayDikEIzEtkRq1ER@csail.mit.edu>
+References: <20261207092913.538214-1-ptsm@linux.microsoft.com>
+ <axpnMVvGE_n6NGlV@csail.mit.edu>
+ <a5553fdf-a737-4ea7-a6a9-1a8c029bb329@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a5553fdf-a737-4ea7-a6a9-1a8c029bb329@linux.microsoft.com>
 X-Validation-by: julia.lawall@inria.fr
-Subject: [cocci] [PATCH 30/30] Input: remove gameport framework
-Reply-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Subject: Re: [cocci] [PATCH] scripts/coccinelle: add check for cpuhp state
+ name suffixes
+Reply-To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
 X-Loop: cocci@inria.fr
-X-Sequence: 3839
+X-Sequence: 3840
 Precedence: list
 Precedence: bulk
 Sender: cocci-request@inria.fr
@@ -320,1494 +202,172 @@ List-Subscribe: <https://sympa.inria.fr/sympa/subscribe/cocci>, <mailto:sympa_in
 List-Post: <mailto:cocci@inria.fr>
 List-Owner: <mailto:cocci-request@inria.fr>
 List-Archive: <https://sympa.inria.fr/sympa/arc/cocci>
-Archived-At: <https://sympa.inria.fr/sympa/msg/cocci/2026-12/Nk0y3suswnwqazoUAbLCqw>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Archived-At: <https://sympa.inria.fr/sympa/msg/cocci/2026-12/LoPKBAfs22ZbXfdDbpJ5TA>
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The gameport is an ISA-era analog controller/joystick port which last
-appeared on sound cards in the early 2000s. Its analog nature causes
-issues with accuracy and calibration which were bothersome even in its
-heyday, and it is unlikely that many people are choosing to use it over
-a modern controller. Furthermore, gameport to USB adapters are
-available which do not require specialized drivers.
+On Tue, Dec 15, 2026 at 12:02:57PM +0530, Prasanna Kumar T S M wrote:
+> 
+> 
+> On 10-12-2026 14:17, Srivatsa S. Bhat wrote:
+> > Hi Prasanna,
+> > 
+> > On Mon, Dec 07, 2026 at 01:29:13AM -0800, Prasanna Kumar T S M wrote:
+> > > CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
+> > > /sys/devices/system/cpu/hotplug/states. Several callers pass phase
+> > > suffixes that do not match the cpuhp_state phase they register under.
+> > > 
+> > > Add a Coccinelle report-mode script to flag mismatches between the
+> > > registered enum cpuhp_state and the state name suffix.
+> > > 
+[...]
+> > > 
+> > 
+> > Can you please share what was the output from running this script on mainline?
+> > In my setup, it didn't flag anything:
+> > 
+> > $ make coccicheck MODE=report COCCI=scripts/coccinelle/api/cpuhp_state_name.cocci J=8
+> > 
+[...]
+> > /usr/bin/spatch -D report --no-show-diff --very-quiet --cocci-file
+> > scripts/coccinelle/api/cpuhp_state_name.cocci --no-includes --include-headers
+> > --dir . -I ./arch/x86/include -I ./arch/x86/include/generated -I ./include -I
+> > ./include -I ./arch/x86/include/uapi -I ./arch/x86/include/generated/uapi -I
+> > ./include/uapi -I ./include/generated/uapi --include
+> > ./include/linux/compiler-version.h --include ./include/linux/kconfig.h --jobs 8
+> > --chunksize 1
+> > $
+> > 
+> 
+> I am seeing the below output:
+> 
+> $ make coccicheck COCCI=scripts/coccinelle/api/cpuhp_state_name.cocci
+> MODE=report J=1
+> 
+[...]
+> 
+> /usr/bin/spatch -D report --no-show-diff --very-quiet --cocci-file
+> scripts/coccinelle/api/cpuhp_state_name.cocci --no-includes --dir . -I
+> ./arch/x86/include -I ./arch/x86/include/generated -I ./include -I ./include
+> -I ./arch/x86/include/uapi -I ./arch/x86/include/generated/uapi -I
+> ./include/uapi -I ./include/generated/uapi --include
+> ./include/linux/compiler-version.h --include ./include/linux/kconfig.h
+> ./arch/riscv/kernel/cpu.c:224:7-24: WARNING: cpuhp state CPUHP_AP_ONLINE_DYN
+> uses name "riscv/cpuinfo:starting" (expected suffix (':online',))
+> ./arch/arm/common/bL_switcher.c:779:7-32: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "arm/bl:predown" (expected suffix
+> (':online',))
+> ./kernel/time/tick-sched.c:698:7-32: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "kernel/nohz:predown" (expected suffix
+> (':online',))
+> ./lib/debugobjects.c:1581:1-26: WARNING: cpuhp state CPUHP_DEBUG_OBJ_DEAD
+> uses name "object:offline" (expected suffix (':dead',))
+> ./drivers/tee/optee/smc_abi.c:1156:6-23: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "optee/pcpu-notif:starting" (expected suffix
+> (':online',))
+> ./drivers/firmware/arm_ffa/driver.c:2051:7-24: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "ffa/pcpu-irq:starting" (expected suffix
+> (':online',))
+> ./drivers/powercap/dtpm_cpu.c:295:7-24: WARNING: cpuhp state
+> CPUHP_AP_DTPM_CPU_DEAD uses name "dtpm_cpu:offline" (expected suffix
+> (':dead',))
+> ./drivers/soc/xilinx/xlnx_event_manager.c:663:1-18: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "soc/event:starting" (expected suffix
+> (':online',))
+> ./drivers/leds/trigger/ledtrig-cpu.c:166:7-24: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "leds/trigger:starting" (expected suffix
+> (':online',))
+> ./drivers/mailbox/zynqmp-ipi-mailbox.c:866:1-18: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "mailbox/sgi:starting" (expected suffix
+> (':online',))
+> ./drivers/clocksource/timer-nxp-stm.c:470:8-25: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "STM timer:starting" (expected suffix
+> (':online',))
+> ./drivers/clocksource/timer-rtl-otto.c:288:8-25: WARNING: cpuhp state
+> CPUHP_AP_REALTEK_TIMER_STARTING uses name "timer/realtek:online" (expected
+> suffix (':starting',))
+> ./drivers/clocksource/timer-econet-en751221.c:161:1-18: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "clockevents/econet/timer:starting" (expected
+> suffix (':online',))
+> ./drivers/clocksource/timer-nxp-pit.c:329:8-25: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "PIT timer:starting" (expected suffix
+> (':online',))
+> ./drivers/clocksource/timer-rzn1.c:368:7-24: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "clockevents/rzn1/global_timer:starting"
+> (expected suffix (':online',))
+> ./drivers/hwtracing/coresight/coresight-core.c:2041:7-32: WARNING: cpuhp
+> state CPUHP_AP_ARM_CORESIGHT_ONLINE uses name "arm/coresight-core:dying"
+> (expected suffix (':online',))
+> ./drivers/irqchip/irq-riscv-aplic-direct.c:316:3-20: WARNING: cpuhp state
+> CPUHP_AP_ONLINE_DYN uses name "irqchip/riscv/aplic:starting" (expected
+> suffix (':online',))
+> ./drivers/cpuidle/cpuidle-psci.c:210:7-32: WARNING: cpuhp state
+> CPUHP_AP_CPU_PM_STARTING uses name "cpuidle/psci:online" (expected suffix
+> (':starting',))
+> ./drivers/cpuidle/cpuidle-riscv-sbi.c:177:7-32: WARNING: cpuhp state
+> CPUHP_AP_CPU_PM_STARTING uses name "cpuidle/sbi:online" (expected suffix
+> (':starting',))
+> 
 
-Now that all gameport drivers have been removed from the kernel, remove
-the gameport framework.
+Thank you for sharing the output! I verified that it is the same list that it
+flagged for me with the regex fix (all of which are addressed in my patch
+series, except for bL_switcher and tick-sched which used 'predown', that I left
+untouched for now).
 
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
----
- Documentation/input/gameport-programming.rst  | 233 -----
- Documentation/input/input_kapi.rst            |   1 -
- MAINTAINERS                                   |   1 -
- drivers/Makefile                              |   1 -
- drivers/input/Kconfig                         |   2 -
- drivers/input/gameport/Kconfig                |  22 -
- drivers/input/gameport/Makefile               |   8 -
- drivers/input/gameport/gameport.c             | 887 ------------------
- include/linux/gameport.h                      | 209 -----
- .../tests/unsigned_lesser_than_zero.cocci     |   2 +-
- 10 files changed, 1 insertion(+), 1365 deletions(-)
- delete mode 100644 Documentation/input/gameport-programming.rst
- delete mode 100644 drivers/input/gameport/Kconfig
- delete mode 100644 drivers/input/gameport/Makefile
- delete mode 100644 drivers/input/gameport/gameport.c
- delete mode 100644 include/linux/gameport.h
+> I am not sure whether environment difference is playing a role here.
+> 
+> $ spatch --version
+> spatch version 1.1.1 compiled with OCaml version 4.13.1
+> Flags passed to the configure script: --prefix=/usr --sysconfdir=/etc
+> --libdir=/usr/lib --enable-ocaml --enable-python --enable-opt
+> OCaml scripting support: yes
+> Python scripting support: yes
+> Syntax of regular expressions: PCRE
+> 
 
-diff --git a/Documentation/input/gameport-programming.rst b/Documentation/input/gameport-programming.rst
-deleted file mode 100644
-index 7d7063ad0f9f..000000000000
---- a/Documentation/input/gameport-programming.rst
-+++ /dev/null
-@@ -1,233 +0,0 @@
--~~~~~~~~~~~~~~~~~~~~~~~~~~~~
--Programming gameport drivers
--~~~~~~~~~~~~~~~~~~~~~~~~~~~~
--
--A basic classic gameport
--~~~~~~~~~~~~~~~~~~~~~~~~
--
--If the gameport doesn't provide more than the inb()/outb() functionality,
--the code needed to register it with the joystick drivers is simple::
--
--	struct gameport gameport;
--
--	gameport.io = MY_IO_ADDRESS;
--	gameport_register_port(&gameport);
--
--Make sure struct gameport is initialized to 0 in all other fields. The
--gameport generic code will take care of the rest.
--
--If your hardware supports more than one io address, and your driver can
--choose which one to program the hardware to, starting from the more exotic
--addresses is preferred, because the likelihood of clashing with the standard
--0x201 address is smaller.
--
--E.g. if your driver supports addresses 0x200, 0x208, 0x210 and 0x218, then
--0x218 would be the address of first choice.
--
--If your hardware supports a gameport address that is not mapped to ISA io
--space (is above 0x1000), use that one, and don't map the ISA mirror.
--
--Also, always request_region() on the whole io space occupied by the
--gameport. Although only one ioport is really used, the gameport usually
--occupies from one to sixteen addresses in the io space.
--
--Please also consider enabling the gameport on the card in the ->open()
--callback if the io is mapped to ISA space - this way it'll occupy the io
--space only when something really is using it. Disable it again in the
--->close() callback. You also can select the io address in the ->open()
--callback, so that it doesn't fail if some of the possible addresses are
--already occupied by other gameports.
--
--Memory mapped gameport
--~~~~~~~~~~~~~~~~~~~~~~
--
--When a gameport can be accessed through MMIO, this way is preferred, because
--it is faster, allowing more reads per second. Registering such a gameport
--isn't as easy as a basic IO one, but not so much complex::
--
--	struct gameport gameport;
--
--	void my_trigger(struct gameport *gameport)
--	{
--		my_mmio = 0xff;
--	}
--
--	unsigned char my_read(struct gameport *gameport)
--	{
--		return my_mmio;
--	}
--
--	gameport.read = my_read;
--	gameport.trigger = my_trigger;
--	gameport_register_port(&gameport);
--
--.. _gameport_pgm_cooked_mode:
--
--Cooked mode gameport
--~~~~~~~~~~~~~~~~~~~~
--
--There are gameports that can report the axis values as numbers, that means
--the driver doesn't have to measure them the old way - an ADC is built into
--the gameport. To register a cooked gameport::
--
--	struct gameport gameport;
--
--	int my_cooked_read(struct gameport *gameport, int *axes, int *buttons)
--	{
--		int i;
--
--		for (i = 0; i < 4; i++)
--			axes[i] = my_mmio[i];
--		buttons[0] = my_mmio[4];
--	}
--
--	int my_open(struct gameport *gameport, int mode)
--	{
--		return -(mode != GAMEPORT_MODE_COOKED);
--	}
--
--	gameport.cooked_read = my_cooked_read;
--	gameport.open = my_open;
--	gameport.fuzz = 8;
--	gameport_register_port(&gameport);
--
--The only confusing thing here is the fuzz value. Best determined by
--experimentation, it is the amount of noise in the ADC data. Perfect
--gameports can set this to zero, most common have fuzz between 8 and 32.
--See analog.c and input.c for handling of fuzz - the fuzz value determines
--the size of a gaussian filter window that is used to eliminate the noise
--in the data.
--
--More complex gameports
--~~~~~~~~~~~~~~~~~~~~~~
--
--Gameports can support both raw and cooked modes. In that case combine either
--examples 1+2 or 1+3. Gameports can support internal calibration - see below,
--and also lightning.c and analog.c on how that works. If your driver supports
--more than one gameport instance simultaneously, use the ->private member of
--the gameport struct to point to your data.
--
--Unregistering a gameport
--~~~~~~~~~~~~~~~~~~~~~~~~
--
--Simple::
--
--    gameport_unregister_port(&gameport);
--
--The gameport structure
--~~~~~~~~~~~~~~~~~~~~~~
--
--::
--
--    struct gameport {
--
--	void *port_data;
--
--A private pointer for free use in the gameport driver. (Not the joystick
--driver!)
--
--::
--
--	char name[32];
--
--Driver's name as set by driver calling gameport_set_name(). Informational
--purpose only.
--
--::
--
--	char phys[32];
--
--gameport's physical name/description as set by driver calling gameport_set_phys().
--Informational purpose only.
--
--::
--
--	int io;
--
--I/O address for use with raw mode. You have to either set this, or ->read()
--to some value if your gameport supports raw mode.
--
--::
--
--	int speed;
--
--Raw mode speed of the gameport reads in thousands of reads per second.
--
--::
--
--	int fuzz;
--
--If the gameport supports cooked mode, this should be set to a value that
--represents the amount of noise in the data. See
--:ref:`gameport_pgm_cooked_mode`.
--
--::
--
--	void (*trigger)(struct gameport *);
--
--Trigger. This function should trigger the ns558 oneshots. If set to NULL,
--outb(0xff, io) will be used.
--
--::
--
--	unsigned char (*read)(struct gameport *);
--
--Read the buttons and ns558 oneshot bits. If set to NULL, inb(io) will be
--used instead.
--
--::
--
--	int (*cooked_read)(struct gameport *, int *axes, int *buttons);
--
--If the gameport supports cooked mode, it should point this to its cooked
--read function. It should fill axes[0..3] with four values of the joystick axes
--and buttons[0] with four bits representing the buttons.
--
--::
--
--	int (*calibrate)(struct gameport *, int *axes, int *max);
--
--Function for calibrating the ADC hardware. When called, axes[0..3] should be
--pre-filled by cooked data by the caller, max[0..3] should be pre-filled with
--expected maximums for each axis. The calibrate() function should set the
--sensitivity of the ADC hardware so that the maximums fit in its range and
--recompute the axes[] values to match the new sensitivity or re-read them from
--the hardware so that they give valid values.
--
--::
--
--	int (*open)(struct gameport *, int mode);
--
--Open() serves two purposes. First a driver either opens the port in raw or
--in cooked mode, the open() callback can decide which modes are supported.
--Second, resource allocation can happen here. The port can also be enabled
--here. Prior to this call, other fields of the gameport struct (namely the io
--member) need not to be valid.
--
--::
--
--	void (*close)(struct gameport *);
--
--Close() should free the resources allocated by open, possibly disabling the
--gameport.
--
--::
--
--	struct timer_list poll_timer;
--	unsigned int poll_interval;     /* in msecs */
--	spinlock_t timer_lock;
--	unsigned int poll_cnt;
--	void (*poll_handler)(struct gameport *);
--	struct gameport *parent, *child;
--	struct gameport_driver *drv;
--	struct mutex drv_mutex;		/* protects serio->drv so attributes can pin driver */
--	struct device dev;
--	struct list_head node;
--
--For internal use by the gameport layer.
--
--::
--
--    };
--
--Enjoy!
-diff --git a/Documentation/input/input_kapi.rst b/Documentation/input/input_kapi.rst
-index 9937522daa9b..fcc4eed68f93 100644
---- a/Documentation/input/input_kapi.rst
-+++ b/Documentation/input/input_kapi.rst
-@@ -10,5 +10,4 @@ Linux Input Subsystem kernel API
-    :numbered:
- 
-    input-programming
--   gameport-programming
-    notifier
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..614a70c0dd89 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -13208,7 +13208,6 @@ F:	Documentation/devicetree/bindings/serio/
- F:	Documentation/input/
- F:	drivers/input/
- F:	include/dt-bindings/input/
--F:	include/linux/gameport.h
- F:	include/linux/i8042.h
- F:	include/linux/input.h
- F:	include/linux/input/
-diff --git a/drivers/Makefile b/drivers/Makefile
-index 0841ea851847..56706cb3f29a 100644
---- a/drivers/Makefile
-+++ b/drivers/Makefile
-@@ -110,7 +110,6 @@ obj-$(CONFIG_PCI)		+= usb/
- obj-$(CONFIG_USB_GADGET)	+= usb/
- obj-$(CONFIG_OF)		+= usb/
- obj-$(CONFIG_SERIO)		+= input/serio/
--obj-$(CONFIG_GAMEPORT)		+= input/gameport/
- obj-$(CONFIG_INPUT)		+= input/
- obj-$(CONFIG_RTC_LIB)		+= rtc/
- obj-y				+= i2c/ i3c/ media/
-diff --git a/drivers/input/Kconfig b/drivers/input/Kconfig
-index 88ecdf5218ee..bac874ece85b 100644
---- a/drivers/input/Kconfig
-+++ b/drivers/input/Kconfig
-@@ -196,8 +196,6 @@ menu "Hardware I/O ports"
- 
- source "drivers/input/serio/Kconfig"
- 
--source "drivers/input/gameport/Kconfig"
--
- endmenu
- 
- endmenu
-diff --git a/drivers/input/gameport/Kconfig b/drivers/input/gameport/Kconfig
-deleted file mode 100644
-index 2c2a6da8ee5b..000000000000
---- a/drivers/input/gameport/Kconfig
-+++ /dev/null
-@@ -1,22 +0,0 @@
--# SPDX-License-Identifier: GPL-2.0-only
--#
--# Gameport configuration
--#
--config GAMEPORT
--	tristate "Gameport support"
--	depends on !UML
--	help
--	  Gameport support is for the standard 15-pin PC gameport. If you
--	  have a joystick, gamepad, gameport card, a soundcard with a gameport
--	  or anything else that uses the gameport, say Y or M here and also to
--	  at least one of the hardware specific drivers.
--
--	  For Ensoniq AudioPCI (ES1370), AudioPCI 97 (ES1371), ESS Solo1,
--	  S3 SonicVibes, Trident 4DWave, SiS7018, and ALi 5451 gameport
--	  support is provided by the sound drivers, so you won't need any
--	  from the below listed modules. You still need to say Y here.
--
--	  If unsure, say Y.
--
--	  To compile this driver as a module, choose M here: the
--	  module will be called gameport.
-diff --git a/drivers/input/gameport/Makefile b/drivers/input/gameport/Makefile
-deleted file mode 100644
-index 1b3222b104b5..000000000000
---- a/drivers/input/gameport/Makefile
-+++ /dev/null
-@@ -1,8 +0,0 @@
--# SPDX-License-Identifier: GPL-2.0
--#
--# Makefile for the gameport drivers.
--#
--
--# Each configuration option enables a list of files.
--
--obj-$(CONFIG_GAMEPORT)		+= gameport.o
-diff --git a/drivers/input/gameport/gameport.c b/drivers/input/gameport/gameport.c
-deleted file mode 100644
-index 9707b155bc94..000000000000
---- a/drivers/input/gameport/gameport.c
-+++ /dev/null
-@@ -1,887 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- * Generic gameport layer
-- *
-- * Copyright (c) 1999-2002 Vojtech Pavlik
-- * Copyright (c) 2005 Dmitry Torokhov
-- */
--
--
--#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
--
--#include <linux/export.h>
--#include <linux/stddef.h>
--#include <linux/module.h>
--#include <linux/io.h>
--#include <linux/ioport.h>
--#include <linux/init.h>
--#include <linux/gameport.h>
--#include <linux/slab.h>
--#include <linux/delay.h>
--#include <linux/workqueue.h>
--#include <linux/sched.h>	/* HZ */
--#include <linux/mutex.h>
--#include <linux/timekeeping.h>
--
--MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
--MODULE_DESCRIPTION("Generic gameport layer");
--MODULE_LICENSE("GPL");
--
--static bool use_ktime = true;
--module_param(use_ktime, bool, 0400);
--MODULE_PARM_DESC(use_ktime, "Use ktime for measuring I/O speed");
--
--/*
-- * gameport_mutex protects entire gameport subsystem and is taken
-- * every time gameport port or driver registrered or unregistered.
-- */
--static DEFINE_MUTEX(gameport_mutex);
--
--static LIST_HEAD(gameport_list);
--
--static const struct bus_type gameport_bus;
--
--static void gameport_add_port(struct gameport *gameport);
--static void gameport_attach_driver(struct gameport_driver *drv);
--static void gameport_reconnect_port(struct gameport *gameport);
--static void gameport_disconnect_port(struct gameport *gameport);
--
--#if defined(__i386__)
--
--#include <linux/i8253.h>
--
--#define DELTA(x,y)      ((y)-(x)+((y)<(x)?1193182/HZ:0))
--#define GET_TIME(x)     do { x = get_time_pit(); } while (0)
--
--static unsigned int get_time_pit(void)
--{
--	unsigned long flags;
--	unsigned int count;
--
--	raw_spin_lock_irqsave(&i8253_lock, flags);
--	outb_p(0x00, 0x43);
--	count = inb_p(0x40);
--	count |= inb_p(0x40) << 8;
--	raw_spin_unlock_irqrestore(&i8253_lock, flags);
--
--	return count;
--}
--
--#endif
--
--
--
--/*
-- * gameport_measure_speed() measures the gameport i/o speed.
-- */
--
--static int gameport_measure_speed(struct gameport *gameport)
--{
--	unsigned int i, t, tx;
--	u64 t1, t2, t3;
--	unsigned long flags;
--
--	if (gameport_open(gameport, NULL, GAMEPORT_MODE_RAW))
--		return 0;
--
--	tx = ~0;
--
--	for (i = 0; i < 50; i++) {
--		local_irq_save(flags);
--		t1 = ktime_get_ns();
--		for (t = 0; t < 50; t++)
--			gameport_read(gameport);
--		t2 = ktime_get_ns();
--		t3 = ktime_get_ns();
--		local_irq_restore(flags);
--		udelay(i * 10);
--		t = (t2 - t1) - (t3 - t2);
--		if (t < tx)
--			tx = t;
--	}
--
--	gameport_close(gameport);
--	t = 1000000 * 50;
--	if (tx)
--		t /= tx;
--	return t;
--}
--
--static int old_gameport_measure_speed(struct gameport *gameport)
--{
--#if defined(__i386__)
--
--	unsigned int i, t, t1, t2, t3, tx;
--	unsigned long flags;
--
--	if (gameport_open(gameport, NULL, GAMEPORT_MODE_RAW))
--		return 0;
--
--	tx = 1 << 30;
--
--	for(i = 0; i < 50; i++) {
--		local_irq_save(flags);
--		GET_TIME(t1);
--		for (t = 0; t < 50; t++) gameport_read(gameport);
--		GET_TIME(t2);
--		GET_TIME(t3);
--		local_irq_restore(flags);
--		udelay(i * 10);
--		if ((t = DELTA(t2,t1) - DELTA(t3,t2)) < tx) tx = t;
--	}
--
--	gameport_close(gameport);
--	return 59659 / (tx < 1 ? 1 : tx);
--
--#elif defined (__x86_64__)
--
--	unsigned int i, t;
--	unsigned long tx, t1, t2, flags;
--
--	if (gameport_open(gameport, NULL, GAMEPORT_MODE_RAW))
--		return 0;
--
--	tx = 1 << 30;
--
--	for(i = 0; i < 50; i++) {
--		local_irq_save(flags);
--		t1 = rdtsc();
--		for (t = 0; t < 50; t++) gameport_read(gameport);
--		t2 = rdtsc();
--		local_irq_restore(flags);
--		udelay(i * 10);
--		if (t2 - t1 < tx) tx = t2 - t1;
--	}
--
--	gameport_close(gameport);
--	return (this_cpu_read(cpu_info.loops_per_jiffy) *
--		(unsigned long)HZ / (1000 / 50)) / (tx < 1 ? 1 : tx);
--
--#else
--
--	unsigned int j, t = 0;
--
--	if (gameport_open(gameport, NULL, GAMEPORT_MODE_RAW))
--		return 0;
--
--	j = jiffies; while (j == jiffies);
--	j = jiffies; while (j == jiffies) { t++; gameport_read(gameport); }
--
--	gameport_close(gameport);
--	return t * HZ / 1000;
--
--#endif
--}
--
--void gameport_start_polling(struct gameport *gameport)
--{
--	spin_lock(&gameport->timer_lock);
--
--	if (!gameport->poll_cnt++) {
--		BUG_ON(!gameport->poll_handler);
--		BUG_ON(!gameport->poll_interval);
--		mod_timer(&gameport->poll_timer, jiffies + msecs_to_jiffies(gameport->poll_interval));
--	}
--
--	spin_unlock(&gameport->timer_lock);
--}
--EXPORT_SYMBOL(gameport_start_polling);
--
--void gameport_stop_polling(struct gameport *gameport)
--{
--	spin_lock(&gameport->timer_lock);
--
--	if (!--gameport->poll_cnt)
--		timer_delete(&gameport->poll_timer);
--
--	spin_unlock(&gameport->timer_lock);
--}
--EXPORT_SYMBOL(gameport_stop_polling);
--
--static void gameport_run_poll_handler(struct timer_list *t)
--{
--	struct gameport *gameport = timer_container_of(gameport, t,
--						       poll_timer);
--
--	gameport->poll_handler(gameport);
--	if (gameport->poll_cnt)
--		mod_timer(&gameport->poll_timer, jiffies + msecs_to_jiffies(gameport->poll_interval));
--}
--
--/*
-- * Basic gameport -> driver core mappings
-- */
--
--static int gameport_bind_driver(struct gameport *gameport, struct gameport_driver *drv)
--{
--	int error;
--
--	gameport->dev.driver = &drv->driver;
--	if (drv->connect(gameport, drv)) {
--		gameport->dev.driver = NULL;
--		return -ENODEV;
--	}
--
--	error = device_bind_driver(&gameport->dev);
--	if (error) {
--		dev_warn(&gameport->dev,
--			 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
--			gameport->phys, gameport->name,
--			drv->description, error);
--		drv->disconnect(gameport);
--		gameport->dev.driver = NULL;
--		return error;
--	}
--
--	return 0;
--}
--
--static void gameport_find_driver(struct gameport *gameport)
--{
--	int error;
--
--	error = device_attach(&gameport->dev);
--	if (error < 0)
--		dev_warn(&gameport->dev,
--			 "device_attach() failed for %s (%s), error: %d\n",
--			 gameport->phys, gameport->name, error);
--}
--
--
--/*
-- * Gameport event processing.
-- */
--
--enum gameport_event_type {
--	GAMEPORT_REGISTER_PORT,
--	GAMEPORT_ATTACH_DRIVER,
--};
--
--struct gameport_event {
--	enum gameport_event_type type;
--	void *object;
--	struct module *owner;
--	struct list_head node;
--};
--
--static DEFINE_SPINLOCK(gameport_event_lock);	/* protects gameport_event_list */
--static LIST_HEAD(gameport_event_list);
--
--static struct gameport_event *gameport_get_event(void)
--{
--	struct gameport_event *event = NULL;
--	unsigned long flags;
--
--	spin_lock_irqsave(&gameport_event_lock, flags);
--
--	if (!list_empty(&gameport_event_list)) {
--		event = list_first_entry(&gameport_event_list,
--					 struct gameport_event, node);
--		list_del_init(&event->node);
--	}
--
--	spin_unlock_irqrestore(&gameport_event_lock, flags);
--	return event;
--}
--
--static void gameport_free_event(struct gameport_event *event)
--{
--	module_put(event->owner);
--	kfree(event);
--}
--
--static void gameport_remove_duplicate_events(struct gameport_event *event)
--{
--	struct gameport_event *e, *next;
--	unsigned long flags;
--
--	spin_lock_irqsave(&gameport_event_lock, flags);
--
--	list_for_each_entry_safe(e, next, &gameport_event_list, node) {
--		if (event->object == e->object) {
--			/*
--			 * If this event is of different type we should not
--			 * look further - we only suppress duplicate events
--			 * that were sent back-to-back.
--			 */
--			if (event->type != e->type)
--				break;
--
--			list_del_init(&e->node);
--			gameport_free_event(e);
--		}
--	}
--
--	spin_unlock_irqrestore(&gameport_event_lock, flags);
--}
--
--
--static void gameport_handle_events(struct work_struct *work)
--{
--	struct gameport_event *event;
--
--	mutex_lock(&gameport_mutex);
--
--	/*
--	 * Note that we handle only one event here to give swsusp
--	 * a chance to freeze kgameportd thread. Gameport events
--	 * should be pretty rare so we are not concerned about
--	 * taking performance hit.
--	 */
--	if ((event = gameport_get_event())) {
--
--		switch (event->type) {
--
--		case GAMEPORT_REGISTER_PORT:
--			gameport_add_port(event->object);
--			break;
--
--		case GAMEPORT_ATTACH_DRIVER:
--			gameport_attach_driver(event->object);
--			break;
--		}
--
--		gameport_remove_duplicate_events(event);
--		gameport_free_event(event);
--	}
--
--	mutex_unlock(&gameport_mutex);
--}
--
--static DECLARE_WORK(gameport_event_work, gameport_handle_events);
--
--static int gameport_queue_event(void *object, struct module *owner,
--				enum gameport_event_type event_type)
--{
--	unsigned long flags;
--	struct gameport_event *event;
--	int retval = 0;
--
--	spin_lock_irqsave(&gameport_event_lock, flags);
--
--	/*
--	 * Scan event list for the other events for the same gameport port,
--	 * starting with the most recent one. If event is the same we
--	 * do not need add new one. If event is of different type we
--	 * need to add this event and should not look further because
--	 * we need to preserve sequence of distinct events.
--	 */
--	list_for_each_entry_reverse(event, &gameport_event_list, node) {
--		if (event->object == object) {
--			if (event->type == event_type)
--				goto out;
--			break;
--		}
--	}
--
--	event = kmalloc_obj(*event, GFP_ATOMIC);
--	if (!event) {
--		pr_err("Not enough memory to queue event %d\n", event_type);
--		retval = -ENOMEM;
--		goto out;
--	}
--
--	if (!try_module_get(owner)) {
--		pr_warn("Can't get module reference, dropping event %d\n",
--			event_type);
--		kfree(event);
--		retval = -EINVAL;
--		goto out;
--	}
--
--	event->type = event_type;
--	event->object = object;
--	event->owner = owner;
--
--	list_add_tail(&event->node, &gameport_event_list);
--	queue_work(system_long_wq, &gameport_event_work);
--
--out:
--	spin_unlock_irqrestore(&gameport_event_lock, flags);
--	return retval;
--}
--
--/*
-- * Remove all events that have been submitted for a given object,
-- * be it a gameport port or a driver.
-- */
--static void gameport_remove_pending_events(void *object)
--{
--	struct gameport_event *event, *next;
--	unsigned long flags;
--
--	spin_lock_irqsave(&gameport_event_lock, flags);
--
--	list_for_each_entry_safe(event, next, &gameport_event_list, node) {
--		if (event->object == object) {
--			list_del_init(&event->node);
--			gameport_free_event(event);
--		}
--	}
--
--	spin_unlock_irqrestore(&gameport_event_lock, flags);
--}
--
--/*
-- * Destroy child gameport port (if any) that has not been fully registered yet.
-- *
-- * Note that we rely on the fact that port can have only one child and therefore
-- * only one child registration request can be pending. Additionally, children
-- * are registered by driver's connect() handler so there can't be a grandchild
-- * pending registration together with a child.
-- */
--static struct gameport *gameport_get_pending_child(struct gameport *parent)
--{
--	struct gameport_event *event;
--	struct gameport *gameport, *child = NULL;
--	unsigned long flags;
--
--	spin_lock_irqsave(&gameport_event_lock, flags);
--
--	list_for_each_entry(event, &gameport_event_list, node) {
--		if (event->type == GAMEPORT_REGISTER_PORT) {
--			gameport = event->object;
--			if (gameport->parent == parent) {
--				child = gameport;
--				break;
--			}
--		}
--	}
--
--	spin_unlock_irqrestore(&gameport_event_lock, flags);
--	return child;
--}
--
--/*
-- * Gameport port operations
-- */
--
--static ssize_t gameport_description_show(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct gameport *gameport = to_gameport_port(dev);
--
--	return sprintf(buf, "%s\n", gameport->name);
--}
--static DEVICE_ATTR(description, S_IRUGO, gameport_description_show, NULL);
--
--static ssize_t drvctl_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
--{
--	struct gameport *gameport = to_gameport_port(dev);
--	struct device_driver *drv;
--	int error;
--
--	error = mutex_lock_interruptible(&gameport_mutex);
--	if (error)
--		return error;
--
--	if (!strncmp(buf, "none", count)) {
--		gameport_disconnect_port(gameport);
--	} else if (!strncmp(buf, "reconnect", count)) {
--		gameport_reconnect_port(gameport);
--	} else if (!strncmp(buf, "rescan", count)) {
--		gameport_disconnect_port(gameport);
--		gameport_find_driver(gameport);
--	} else if ((drv = driver_find(buf, &gameport_bus)) != NULL) {
--		gameport_disconnect_port(gameport);
--		error = gameport_bind_driver(gameport, to_gameport_driver(drv));
--	} else {
--		error = -EINVAL;
--	}
--
--	mutex_unlock(&gameport_mutex);
--
--	return error ? error : count;
--}
--static DEVICE_ATTR_WO(drvctl);
--
--static struct attribute *gameport_device_attrs[] = {
--	&dev_attr_description.attr,
--	&dev_attr_drvctl.attr,
--	NULL,
--};
--ATTRIBUTE_GROUPS(gameport_device);
--
--static void gameport_release_port(struct device *dev)
--{
--	struct gameport *gameport = to_gameport_port(dev);
--
--	kfree(gameport);
--	module_put(THIS_MODULE);
--}
--
--void gameport_set_phys(struct gameport *gameport, const char *fmt, ...)
--{
--	va_list args;
--
--	va_start(args, fmt);
--	vsnprintf(gameport->phys, sizeof(gameport->phys), fmt, args);
--	va_end(args);
--}
--EXPORT_SYMBOL(gameport_set_phys);
--
--static void gameport_default_trigger(struct gameport *gameport)
--{
--#ifdef CONFIG_HAS_IOPORT
--	outb(0xff, gameport->io);
--#endif
--}
--
--static unsigned char gameport_default_read(struct gameport *gameport)
--{
--#ifdef CONFIG_HAS_IOPORT
--	return inb(gameport->io);
--#else
--	return 0xff;
--#endif
--}
--
--static void gameport_setup_default_handlers(struct gameport *gameport)
--{
--	if ((!gameport->trigger || !gameport->read) &&
--	    !IS_ENABLED(CONFIG_HAS_IOPORT))
--		dev_err(&gameport->dev,
--			"I/O port access is required for %s (%s) but is not available\n",
--			gameport->phys, gameport->name);
--
--	if (!gameport->trigger)
--		gameport->trigger = gameport_default_trigger;
--	if (!gameport->read)
--		gameport->read = gameport_default_read;
--}
--
--/*
-- * Prepare gameport port for registration.
-- */
--static void gameport_init_port(struct gameport *gameport)
--{
--	static atomic_t gameport_no = ATOMIC_INIT(-1);
--
--	__module_get(THIS_MODULE);
--
--	mutex_init(&gameport->drv_mutex);
--	device_initialize(&gameport->dev);
--	dev_set_name(&gameport->dev, "gameport%lu",
--			(unsigned long)atomic_inc_return(&gameport_no));
--	gameport->dev.bus = &gameport_bus;
--	gameport->dev.release = gameport_release_port;
--	if (gameport->parent)
--		gameport->dev.parent = &gameport->parent->dev;
--
--	gameport_setup_default_handlers(gameport);
--	INIT_LIST_HEAD(&gameport->node);
--	spin_lock_init(&gameport->timer_lock);
--	timer_setup(&gameport->poll_timer, gameport_run_poll_handler, 0);
--}
--
--/*
-- * Complete gameport port registration.
-- * Driver core will attempt to find appropriate driver for the port.
-- */
--static void gameport_add_port(struct gameport *gameport)
--{
--	int error;
--
--	if (gameport->parent)
--		gameport->parent->child = gameport;
--
--	gameport->speed = use_ktime ?
--		gameport_measure_speed(gameport) :
--		old_gameport_measure_speed(gameport);
--
--	list_add_tail(&gameport->node, &gameport_list);
--
--	if (gameport->io)
--		dev_info(&gameport->dev, "%s is %s, io %#x, speed %dkHz\n",
--			 gameport->name, gameport->phys, gameport->io, gameport->speed);
--	else
--		dev_info(&gameport->dev, "%s is %s, speed %dkHz\n",
--			gameport->name, gameport->phys, gameport->speed);
--
--	error = device_add(&gameport->dev);
--	if (error)
--		dev_err(&gameport->dev,
--			"device_add() failed for %s (%s), error: %d\n",
--			gameport->phys, gameport->name, error);
--}
--
--/*
-- * gameport_destroy_port() completes deregistration process and removes
-- * port from the system
-- */
--static void gameport_destroy_port(struct gameport *gameport)
--{
--	struct gameport *child;
--
--	child = gameport_get_pending_child(gameport);
--	if (child) {
--		gameport_remove_pending_events(child);
--		put_device(&child->dev);
--	}
--
--	if (gameport->parent) {
--		gameport->parent->child = NULL;
--		gameport->parent = NULL;
--	}
--
--	if (device_is_registered(&gameport->dev))
--		device_del(&gameport->dev);
--
--	list_del_init(&gameport->node);
--
--	gameport_remove_pending_events(gameport);
--	put_device(&gameport->dev);
--}
--
--/*
-- * Reconnect gameport port and all its children (re-initialize attached devices)
-- */
--static void gameport_reconnect_port(struct gameport *gameport)
--{
--	do {
--		if (!gameport->drv || !gameport->drv->reconnect || gameport->drv->reconnect(gameport)) {
--			gameport_disconnect_port(gameport);
--			gameport_find_driver(gameport);
--			/* Ok, old children are now gone, we are done */
--			break;
--		}
--		gameport = gameport->child;
--	} while (gameport);
--}
--
--/*
-- * gameport_disconnect_port() unbinds a port from its driver. As a side effect
-- * all child ports are unbound and destroyed.
-- */
--static void gameport_disconnect_port(struct gameport *gameport)
--{
--	struct gameport *s, *parent;
--
--	if (gameport->child) {
--		/*
--		 * Children ports should be disconnected and destroyed
--		 * first, staring with the leaf one, since we don't want
--		 * to do recursion
--		 */
--		for (s = gameport; s->child; s = s->child)
--			/* empty */;
--
--		do {
--			parent = s->parent;
--
--			device_release_driver(&s->dev);
--			gameport_destroy_port(s);
--		} while ((s = parent) != gameport);
--	}
--
--	/*
--	 * Ok, no children left, now disconnect this port
--	 */
--	device_release_driver(&gameport->dev);
--}
--
--/*
-- * Submits register request to kgameportd for subsequent execution.
-- * Note that port registration is always asynchronous.
-- */
--void __gameport_register_port(struct gameport *gameport, struct module *owner)
--{
--	gameport_init_port(gameport);
--	gameport_queue_event(gameport, owner, GAMEPORT_REGISTER_PORT);
--}
--EXPORT_SYMBOL(__gameport_register_port);
--
--/*
-- * Synchronously unregisters gameport port.
-- */
--void gameport_unregister_port(struct gameport *gameport)
--{
--	mutex_lock(&gameport_mutex);
--	gameport_disconnect_port(gameport);
--	gameport_destroy_port(gameport);
--	mutex_unlock(&gameport_mutex);
--}
--EXPORT_SYMBOL(gameport_unregister_port);
--
--
--/*
-- * Gameport driver operations
-- */
--
--static ssize_t description_show(struct device_driver *drv, char *buf)
--{
--	struct gameport_driver *driver = to_gameport_driver(drv);
--	return sprintf(buf, "%s\n", driver->description ? driver->description : "(none)");
--}
--static DRIVER_ATTR_RO(description);
--
--static struct attribute *gameport_driver_attrs[] = {
--	&driver_attr_description.attr,
--	NULL
--};
--ATTRIBUTE_GROUPS(gameport_driver);
--
--static int gameport_driver_probe(struct device *dev)
--{
--	struct gameport *gameport = to_gameport_port(dev);
--	struct gameport_driver *drv = to_gameport_driver(dev->driver);
--
--	drv->connect(gameport, drv);
--	return gameport->drv ? 0 : -ENODEV;
--}
--
--static void gameport_driver_remove(struct device *dev)
--{
--	struct gameport *gameport = to_gameport_port(dev);
--	struct gameport_driver *drv = to_gameport_driver(dev->driver);
--
--	drv->disconnect(gameport);
--}
--
--static void gameport_attach_driver(struct gameport_driver *drv)
--{
--	int error;
--
--	error = driver_attach(&drv->driver);
--	if (error)
--		pr_err("driver_attach() failed for %s, error: %d\n",
--			drv->driver.name, error);
--}
--
--int __gameport_register_driver(struct gameport_driver *drv, struct module *owner,
--				const char *mod_name)
--{
--	int error;
--
--	drv->driver.bus = &gameport_bus;
--	drv->driver.owner = owner;
--	drv->driver.mod_name = mod_name;
--
--	/*
--	 * Temporarily disable automatic binding because probing
--	 * takes long time and we are better off doing it in kgameportd
--	 */
--	drv->ignore = true;
--
--	error = driver_register(&drv->driver);
--	if (error) {
--		pr_err("driver_register() failed for %s, error: %d\n",
--			drv->driver.name, error);
--		return error;
--	}
--
--	/*
--	 * Reset ignore flag and let kgameportd bind the driver to free ports
--	 */
--	drv->ignore = false;
--	error = gameport_queue_event(drv, NULL, GAMEPORT_ATTACH_DRIVER);
--	if (error) {
--		driver_unregister(&drv->driver);
--		return error;
--	}
--
--	return 0;
--}
--EXPORT_SYMBOL(__gameport_register_driver);
--
--void gameport_unregister_driver(struct gameport_driver *drv)
--{
--	struct gameport *gameport;
--
--	mutex_lock(&gameport_mutex);
--
--	drv->ignore = true;	/* so gameport_find_driver ignores it */
--	gameport_remove_pending_events(drv);
--
--start_over:
--	list_for_each_entry(gameport, &gameport_list, node) {
--		if (gameport->drv == drv) {
--			gameport_disconnect_port(gameport);
--			gameport_find_driver(gameport);
--			/* we could've deleted some ports, restart */
--			goto start_over;
--		}
--	}
--
--	driver_unregister(&drv->driver);
--
--	mutex_unlock(&gameport_mutex);
--}
--EXPORT_SYMBOL(gameport_unregister_driver);
--
--static int gameport_bus_match(struct device *dev, const struct device_driver *drv)
--{
--	const struct gameport_driver *gameport_drv = to_gameport_driver(drv);
--
--	return !gameport_drv->ignore;
--}
--
--static const struct bus_type gameport_bus = {
--	.name		= "gameport",
--	.dev_groups	= gameport_device_groups,
--	.drv_groups	= gameport_driver_groups,
--	.match		= gameport_bus_match,
--	.probe		= gameport_driver_probe,
--	.remove		= gameport_driver_remove,
--};
--
--static void gameport_set_drv(struct gameport *gameport, struct gameport_driver *drv)
--{
--	mutex_lock(&gameport->drv_mutex);
--	gameport->drv = drv;
--	mutex_unlock(&gameport->drv_mutex);
--}
--
--int gameport_open(struct gameport *gameport, struct gameport_driver *drv, int mode)
--{
--	if (gameport->open) {
--		if (gameport->open(gameport, mode)) {
--			return -1;
--		}
--	} else {
--		if (mode != GAMEPORT_MODE_RAW)
--			return -1;
--	}
--
--	gameport_set_drv(gameport, drv);
--	return 0;
--}
--EXPORT_SYMBOL(gameport_open);
--
--void gameport_close(struct gameport *gameport)
--{
--	timer_delete_sync(&gameport->poll_timer);
--	gameport->poll_handler = NULL;
--	gameport->poll_interval = 0;
--	gameport_set_drv(gameport, NULL);
--	if (gameport->close)
--		gameport->close(gameport);
--}
--EXPORT_SYMBOL(gameport_close);
--
--static int __init gameport_init(void)
--{
--	int error;
--
--	error = bus_register(&gameport_bus);
--	if (error) {
--		pr_err("failed to register gameport bus, error: %d\n", error);
--		return error;
--	}
--
--
--	return 0;
--}
--
--static void __exit gameport_exit(void)
--{
--	bus_unregister(&gameport_bus);
--
--	/*
--	 * There should not be any outstanding events but work may
--	 * still be scheduled so simply cancel it.
--	 */
--	cancel_work_sync(&gameport_event_work);
--}
--
--subsys_initcall(gameport_init);
--module_exit(gameport_exit);
-diff --git a/include/linux/gameport.h b/include/linux/gameport.h
-deleted file mode 100644
-index 9625347c7ac0..000000000000
---- a/include/linux/gameport.h
-+++ /dev/null
-@@ -1,209 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--/*
-- *  Copyright (c) 1999-2002 Vojtech Pavlik
-- */
--#ifndef _GAMEPORT_H
--#define _GAMEPORT_H
--
--#include <linux/types.h>
--#include <linux/list.h>
--#include <linux/mutex.h>
--#include <linux/device.h>
--#include <linux/timer.h>
--#include <linux/slab.h>
--#include <uapi/linux/gameport.h>
--
--struct gameport {
--
--	void *port_data;	/* Private pointer for gameport drivers */
--	char name[32];
--	char phys[32];
--
--	int io;
--	int speed;
--	int fuzz;
--
--	void (*trigger)(struct gameport *);
--	unsigned char (*read)(struct gameport *);
--	int (*cooked_read)(struct gameport *, int *, int *);
--	int (*calibrate)(struct gameport *, int *, int *);
--	int (*open)(struct gameport *, int);
--	void (*close)(struct gameport *);
--
--	struct timer_list poll_timer;
--	unsigned int poll_interval;	/* in msecs */
--	spinlock_t timer_lock;
--	unsigned int poll_cnt;
--	void (*poll_handler)(struct gameport *);
--
--	struct gameport *parent, *child;
--
--	struct gameport_driver *drv;
--	struct mutex drv_mutex;		/* protects serio->drv so attributes can pin driver */
--
--	struct device dev;
--
--	struct list_head node;
--};
--#define to_gameport_port(d)	container_of(d, struct gameport, dev)
--
--struct gameport_driver {
--	const char *description;
--
--	int (*connect)(struct gameport *, struct gameport_driver *drv);
--	int (*reconnect)(struct gameport *);
--	void (*disconnect)(struct gameport *);
--
--	struct device_driver driver;
--
--	bool ignore;
--};
--#define to_gameport_driver(d)	container_of_const(d, struct gameport_driver, driver)
--
--int gameport_open(struct gameport *gameport, struct gameport_driver *drv, int mode);
--void gameport_close(struct gameport *gameport);
--
--#if IS_REACHABLE(CONFIG_GAMEPORT)
--
--void __gameport_register_port(struct gameport *gameport, struct module *owner);
--/* use a define to avoid include chaining to get THIS_MODULE */
--#define gameport_register_port(gameport) \
--	__gameport_register_port(gameport, THIS_MODULE)
--
--void gameport_unregister_port(struct gameport *gameport);
--
--__printf(2, 3)
--void gameport_set_phys(struct gameport *gameport, const char *fmt, ...);
--
--#else
--
--static inline void gameport_register_port(struct gameport *gameport)
--{
--	return;
--}
--
--static inline void gameport_unregister_port(struct gameport *gameport)
--{
--	return;
--}
--
--static inline __printf(2, 3)
--void gameport_set_phys(struct gameport *gameport, const char *fmt, ...)
--{
--	return;
--}
--
--#endif
--
--static inline struct gameport *gameport_allocate_port(void)
--{
--	struct gameport *gameport = kzalloc_obj(struct gameport);
--
--	return gameport;
--}
--
--static inline void gameport_free_port(struct gameport *gameport)
--{
--	kfree(gameport);
--}
--
--static inline void gameport_set_name(struct gameport *gameport, const char *name)
--{
--	strscpy(gameport->name, name, sizeof(gameport->name));
--}
--
--/*
-- * Use the following functions to manipulate gameport's per-port
-- * driver-specific data.
-- */
--static inline void *gameport_get_drvdata(struct gameport *gameport)
--{
--	return dev_get_drvdata(&gameport->dev);
--}
--
--static inline void gameport_set_drvdata(struct gameport *gameport, void *data)
--{
--	dev_set_drvdata(&gameport->dev, data);
--}
--
--/*
-- * Use the following functions to pin gameport's driver in process context
-- */
--static inline int gameport_pin_driver(struct gameport *gameport)
--{
--	return mutex_lock_interruptible(&gameport->drv_mutex);
--}
--
--static inline void gameport_unpin_driver(struct gameport *gameport)
--{
--	mutex_unlock(&gameport->drv_mutex);
--}
--
--int __must_check __gameport_register_driver(struct gameport_driver *drv,
--				struct module *owner, const char *mod_name);
--
--/* use a define to avoid include chaining to get THIS_MODULE & friends */
--#define gameport_register_driver(drv) \
--	__gameport_register_driver(drv, THIS_MODULE, KBUILD_MODNAME)
--
--void gameport_unregister_driver(struct gameport_driver *drv);
--
--/**
-- * module_gameport_driver() - Helper macro for registering a gameport driver
-- * @__gameport_driver: gameport_driver struct
-- *
-- * Helper macro for gameport drivers which do not do anything special in
-- * module init/exit. This eliminates a lot of boilerplate. Each module may
-- * only use this macro once, and calling it replaces module_init() and
-- * module_exit().
-- */
--#define module_gameport_driver(__gameport_driver) \
--	module_driver(__gameport_driver, gameport_register_driver, \
--		       gameport_unregister_driver)
--
--
--static inline void gameport_trigger(struct gameport *gameport)
--{
--	gameport->trigger(gameport);
--}
--
--static inline unsigned char gameport_read(struct gameport *gameport)
--{
--	return gameport->read(gameport);
--}
--
--static inline int gameport_cooked_read(struct gameport *gameport, int *axes, int *buttons)
--{
--	if (gameport->cooked_read)
--		return gameport->cooked_read(gameport, axes, buttons);
--	else
--		return -1;
--}
--
--static inline int gameport_calibrate(struct gameport *gameport, int *axes, int *max)
--{
--	if (gameport->calibrate)
--		return gameport->calibrate(gameport, axes, max);
--	else
--		return -1;
--}
--
--static inline int gameport_time(struct gameport *gameport, int time)
--{
--	return (time * gameport->speed) / 1000;
--}
--
--static inline void gameport_set_poll_handler(struct gameport *gameport, void (*handler)(struct gameport *))
--{
--	gameport->poll_handler = handler;
--}
--
--static inline void gameport_set_poll_interval(struct gameport *gameport, unsigned int msecs)
--{
--	gameport->poll_interval = msecs;
--}
--
--void gameport_start_polling(struct gameport *gameport);
--void gameport_stop_polling(struct gameport *gameport);
--
--#endif
-diff --git a/scripts/coccinelle/tests/unsigned_lesser_than_zero.cocci b/scripts/coccinelle/tests/unsigned_lesser_than_zero.cocci
-index 5e188c62d8a9..6d156225eff7 100644
---- a/scripts/coccinelle/tests/unsigned_lesser_than_zero.cocci
-+++ b/scripts/coccinelle/tests/unsigned_lesser_than_zero.cocci
-@@ -37,7 +37,7 @@ position r_cmp.p;
- typedef s8, s16, s32, s64;
- {char, short, int, long, long long, ssize_t, s8, s16, s32, s64} vs;
- expression c, e, v;
--identifier f !~ "^(ata_id_queue_depth|btrfs_copy_from_user|dma_map_sg|dma_map_sg_attrs|fls|fls64|gameport_time|get_write_extents|nla_len|ntoh24|of_flat_dt_match|of_get_child_count|uart_circ_chars_pending|[A-Z0-9_]+)$";
-+identifier f !~ "^(ata_id_queue_depth|btrfs_copy_from_user|dma_map_sg|dma_map_sg_attrs|fls|fls64|get_write_extents|nla_len|ntoh24|of_flat_dt_match|of_get_child_count|uart_circ_chars_pending|[A-Z0-9_]+)$";
- @@
- 
- (
--- 
-2.43.0
+I think it is the regex syntax (PCRE vs Str) that's different between our
+respective installations:
 
+$ spatch --version
+spatch version 1.1.1 compiled with OCaml version 4.14.1
+Flags passed to the configure script: --prefix=/usr --sysconfdir=/etc
+--libdir=/usr/lib --enable-ocaml --enable-python --with-python=python3
+--enable-opt
+OCaml scripting support: yes
+Python scripting support: yes
+Syntax of regular expressions: Str
+
+Since my setup doesn't work without the fix I posted earlier, can you check if
+your setup works even with that fix applied? If yes, you can fold that fix into
+your v2 patch.
+
+[...]
+
+> > With this fix, I got 19 mismatches flagged. So, I applied my cpuhp state rename
+> > patch series [1] on top, and re-ran the coccinelle scripts to see what was left
+> > out, and the following mismatches were reported:
+> > 
+> > 
+> > ./arch/arm/common/bL_switcher.c:779:7-32: WARNING: cpuhp state CPUHP_AP_ONLINE_DYN uses name "arm/bl:predown" (expected suffix (':online',))
+> > ./drivers/hwtracing/coresight/coresight-core.c:2041:7-32: WARNING: cpuhp state CPUHP_AP_ARM_CORESIGHT_ONLINE uses name "arm/coresight-core:offline" (expected suffix (':online',))
+> > ./kernel/time/tick-sched.c:692:7-32: WARNING: cpuhp state CPUHP_AP_ONLINE_DYN uses name "kernel/nohz:predown" (expected suffix (':online',))
+> > 
+> > 
+> > Of these, I think the coresight one is a false-positive. That subsystem only
+> > registers a teardown callback, and therefore the :offline suffix is actually
+> > appropriate. For the other two related to predown, we can probably rename those
+> > callsites, but I'm not sure if they were named as predown intentionally to
+> > suggest the CPU down-prepare phase (which is a remnant of the earlier design of
+> > CPU hotplug phases).
+> 
+> Agreed, I will update and send v2 for the :offline.
+> 
+
+Thank you!
+
+Regards,
+Srivatsa
